@@ -1,0 +1,89 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.2.0/schema.json",
+  "name": "ReportSectionPage1",
+  "displayName": "Sales Performance Overview",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "visuals": [
+    {
+      "id": "kpi_total_sales",
+      "type": "cardVisual",
+      "title": "Total Sales",
+      "measure": "SUM(fact_sales[sales])",
+      "position": { "x": 40, "y": 110, "width": 350, "height": 140 }
+    },
+    {
+      "id": "kpi_total_orders",
+      "type": "cardVisual",
+      "title": "Total Orders",
+      "measure": "DISTINCTCOUNT(fact_sales[order_id])",
+      "position": { "x": 410, "y": 110, "width": 350, "height": 140 }
+    },
+    {
+      "id": "kpi_aov",
+      "type": "cardVisual",
+      "title": "Avg Order Value",
+      "measure": "DIVIDE(SUM(fact_sales[sales]), DISTINCTCOUNT(fact_sales[order_id]), 0)",
+      "position": { "x": 780, "y": 110, "width": 350, "height": 140 }
+    },
+    {
+      "id": "kpi_top_region",
+      "type": "cardVisual",
+      "title": "Top Region",
+      "measure": "MAXX(TOPN(1, VALUES(dim_region[region_name]), [Total Sales], DESC), dim_region[region_name])",
+      "position": { "x": 1150, "y": 110, "width": 350, "height": 140 }
+    },
+    {
+      "id": "kpi_top_category",
+      "type": "cardVisual",
+      "title": "Top Category",
+      "measure": "MAXX(TOPN(1, VALUES(dim_product[category]), [Total Sales], DESC), dim_product[category])",
+      "position": { "x": 1520, "y": 110, "width": 360, "height": 140 }
+    },
+    {
+      "id": "slicer_region",
+      "type": "slicer",
+      "field": "dim_region[region_name]",
+      "position": { "x": 40, "y": 24, "width": 300, "height": 70 }
+    },
+    {
+      "id": "slicer_category",
+      "type": "slicer",
+      "field": "dim_product[category]",
+      "position": { "x": 360, "y": 24, "width": 300, "height": 70 }
+    },
+    {
+      "id": "slicer_year",
+      "type": "slicer",
+      "field": "fact_sales[order_date].[Year]",
+      "position": { "x": 680, "y": 24, "width": 300, "height": 70 }
+    },
+    {
+      "id": "chart_monthly_trend",
+      "type": "lineChart",
+      "title": "Monthly Sales Trend",
+      "axis": "fact_sales[year_month]",
+      "value": "[Total Sales]",
+      "position": { "x": 40, "y": 275, "width": 900, "height": 380 }
+    },
+    {
+      "id": "chart_top_products",
+      "type": "barChart",
+      "title": "Top 10 Products by Sales",
+      "axis": "dim_product[product_name]",
+      "value": "[Total Sales]",
+      "topN": 10,
+      "position": { "x": 960, "y": 275, "width": 920, "height": 380 }
+    },
+    {
+      "id": "chart_region_category",
+      "type": "clusteredColumnChart",
+      "title": "Sales by Region and Category",
+      "axis": "dim_region[region_name]",
+      "legend": "dim_product[category]",
+      "value": "[Total Sales]",
+      "position": { "x": 40, "y": 675, "width": 1840, "height": 370 }
+    }
+  ]
+}

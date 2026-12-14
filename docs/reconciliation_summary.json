@@ -1,0 +1,15 @@
+{
+  "raw_rows": 9820,
+  "raw_gross_sales": 7947958.92,
+  "dropped_invalid_dates": 5,
+  "dropped_missing_keys": 5,
+  "dropped_duplicates": 5,
+  "dropped_non_positive_sales": 5,
+  "clean_rows": 9800,
+  "clean_total_sales": 7937045.99,
+  "distinct_orders": 4886,
+  "avg_order_value": 1624.45,
+  "date_min": "2015-01-04",
+  "date_max": "2018-12-30",
+  "variance_pct": 0.0
+}
