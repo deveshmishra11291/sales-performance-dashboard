@@ -1,0 +1,17 @@
+Check,Result,Notes
+Source rows,9820,"9,820 rows in supplied raw CSV (data/raw_sales.csv)"
+Columns,18,18 columns in raw schema (Row ID through Sales)
+Duplicate Row ID,5,5 repeated Row ID values from injected duplicate rows
+Exact duplicate rows,5,5 fully repeated rows removed during deduplication
+Missing cells,7,"7 blank cells across Order Date (2), Order ID (3), Product Name (2)"
+Invalid Order Date,5,5 unparseable or null Order Date rows dropped
+Invalid Ship Date,0,All Ship Date values parsed cleanly (DD/MM/YYYY)
+Ship date before order date,0,No ship date earlier than order date
+Missing mandatory keys,5,5 rows dropped missing Order ID or Product Name
+Negative Sales rows,3,3 rows with negative Sales (< 0); dropped in ETL
+Zero Sales rows,2,2 rows with zero Sales (= 0); dropped in ETL
+Non-positive Sales rows,5,5 total non-positive Sales rows (<= 0) removed
+Invalid Sales values,0,All Sales entries parse cleanly as numeric values
+Cleaned output rows,9800,"9,800 validated rows exported to cleaned_sales.csv"
+Distinct Orders,4886,"4,886 unique Order IDs across 2015-01-04 to 2018-12-30"
+Reconciliation variance (%),0.0000%,"Exact parity across Python ETL, SQLite/Oracle model, and Vercel UI"
