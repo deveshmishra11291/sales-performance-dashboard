@@ -6,6 +6,10 @@ import os
 import subprocess
 import pandas as pd
 
+GITHUB_REPO_GIT = "https://github.com/deveshmishra11291/sales-performance-dashboard.git"
+GITHUB_WEB_URL = "https://github.com/deveshmishra11291/sales-performance-dashboard"
+VERCEL_LIVE_URL = "https://sales-performance-dashboard-dusky-two.vercel.app/"
+VERCEL_TEAM = "mishradevesh505-4703s-projects"
 CHROME_BIN = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 HTML_PATH = os.path.abspath(os.path.join("docs", "dossier_report.html"))
 PDF_PATH = os.path.abspath(os.path.join("docs", "Sales_Performance_Dashboard_Dossier.pdf"))
@@ -104,6 +108,12 @@ def main() -> None:
     global_img = "file://" + os.path.abspath("docs/screenshots/dashboard_global.png")
     west_img = "file://" + os.path.abspath("docs/screenshots/dashboard_west_2018.png")
     proj_dir = html.escape(os.path.abspath("."))
+    try:
+        commit_sha = subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"], text=True
+        ).strip()
+    except Exception:
+        commit_sha = "main"
 
     top_region_name = by_region.index[0]
     top_cat_name = by_cat.index[0]
@@ -298,9 +308,12 @@ def main() -> None:
 <p>End-to-end retail sales analytics pipeline and interactive web reporting system: Python (<code>pandas</code>) ETL cleansing &amp; reconciliation, Oracle SQL star schema &amp; window analytics, Power BI PBIR/PBIP specification, and React + Recharts interactive dashboard.</p>
 
 <div class="hero-box">
-  <div><strong>Project Workspace:</strong> <code>{proj_dir}</code></div>
-  <div style="margin-top:4px;"><strong>Stack:</strong> Python 3.13 &bull; pandas &bull; pytest &bull; Oracle SQL &bull; Power BI (PBIR/PBIP) &bull; React 19 &bull; Vite 6 &bull; Recharts 3</div>
-  <div style="margin-top:4px;"><strong>Dataset Scope:</strong> {rec['clean_rows']:,} cleaned rows across {rec['distinct_orders']:,} distinct orders ({rec['date_min']} to {rec['date_max']})</div>
+  <div style="font-size:8.5pt; letter-spacing:0.05em; text-transform:uppercase; color:#94a3b8; font-weight:700; margin-bottom:6px;">Project Repository &amp; Live Deployment Links</div>
+  <div><strong>GitHub Repository:</strong> <a href="{GITHUB_REPO_GIT}" style="color:#60a5fa;">{GITHUB_REPO_GIT}</a></div>
+  <div style="margin-top:3px;"><strong>GitHub Web URL:</strong> <a href="{GITHUB_WEB_URL}" style="color:#60a5fa;">{GITHUB_WEB_URL}</a></div>
+  <div style="margin-top:3px;"><strong>Vercel Live App:</strong> <a href="{VERCEL_LIVE_URL}" style="color:#60a5fa;">{VERCEL_LIVE_URL}</a></div>
+  <div style="margin-top:3px;"><strong>Local Source Path:</strong> <code>{proj_dir}</code> (Commit <code>{html.escape(commit_sha)}</code>)</div>
+  <div style="margin-top:5px; color:#cbd5e1;"><strong>Dataset Scope:</strong> {rec['clean_rows']:,} cleaned rows across {rec['distinct_orders']:,} distinct orders ({rec['date_min']} to {rec['date_max']}) &bull; <strong>Vercel Team:</strong> {VERCEL_TEAM}</div>
 </div>
 
 <div class="kpi-strip">
@@ -317,7 +330,7 @@ def main() -> None:
     <div>1. Executive Overview &amp; Architecture</div>
     <div>5. Reconciled Dataset Outputs &amp; Analytics</div>
     <div>2. Project Directory &amp; File Inventory</div>
-    <div>6. Rendered Dashboard Output Screenshots</div>
+    <div>6. Live Deployment Output Screenshots (Vercel)</div>
     <div>3. Python ETL &amp; Automated Test Cases</div>
     <div>7. Complete Source Code Appendix</div>
     <div>4. Oracle SQL Star Schema &amp; Power BI PBIR</div>
@@ -420,7 +433,8 @@ def main() -> None:
 
 <div class="page-break"></div>
 
-<h2>6. Rendered Dashboard Output Screenshots</h2>
+<h2>6. Live Deployment Output Screenshots (Vercel)</h2>
+<p>Captured directly from the live production deployment at <a href="{VERCEL_LIVE_URL}">{VERCEL_LIVE_URL}</a> at 1280&times;1080 desktop resolution.</p>
 <div class="screenshot-card">
   <img src="{global_img}" alt="Global Dashboard View" />
   <div class="caption"><strong>Output 1 &mdash; Global Unfiltered View (Region: All, Category: All, Year: All):</strong> Displays reconciled KPIs (${rec['clean_total_sales']:,.0f} Total Sales, {rec['distinct_orders']:,} Total Orders, ${rec['avg_order_value']:,.2f} AOV, Top Region {html.escape(top_region_name)}, Top Category {html.escape(top_cat_name)}), 48-month revenue trend, Top 10 Products, Sales by Region, and Sales by Category.</div>
@@ -455,6 +469,7 @@ def main() -> None:
     <li><strong>Pytest Suite (<code>tests/test_etl.py</code>):</strong> Verified handling of null keys, duplicates, negative/zero sales, malformed dates, NBSP encoding cleanup, and 100% row/dollar parity across CSV, SQLite Star Schema simulation, and dashboard JSON.</li>
     <li><strong>Frontend Build &amp; Lint:</strong> <code>npm run lint</code> (0 errors) and <code>npm run build</code> (Vite production bundle) passed cleanly.</li>
     <li><strong>Audit Improvements Applied:</strong> Added surrogate <code>row_id</code> PK in <code>fact_sales</code> so multi-line orders with identical products load into Oracle without PK collisions, normalized UTF-8 whitespace to prevent Latin-1 NBSP artifacts, and unified light-slate dashboard contrast.</li>
+    <li><strong>Live Deployment &amp; Repository Sync:</strong> Deployed live at <a href="{VERCEL_LIVE_URL}">{VERCEL_LIVE_URL}</a> and version-controlled at <a href="{GITHUB_WEB_URL}">{GITHUB_WEB_URL}</a>.</li>
   </ul>
 </div>
 

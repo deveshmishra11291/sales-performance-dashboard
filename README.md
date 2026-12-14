@@ -1,6 +1,9 @@
 # Sales Performance Dashboard
 
-End-to-end retail sales analytics pipeline and interactive reporting system: Python (`pandas`) ETL cleansing & reconciliation, Oracle SQL star schema & window analytics, Power BI (`PBIR`/`PBIP`) visual specification, and a React + Vite + Recharts interactive web dashboard.
+**Live Interactive Dashboard:** https://sales-performance-dashboard-dusky-two.vercel.app/  
+**GitHub Repository:** https://github.com/deveshmishra11291/sales-performance-dashboard
+
+End-to-end retail sales analytics pipeline and interactive reporting system: Python (`pandas`) ETL cleansing & reconciliation, Oracle SQL star schema & window analytics, Power BI (`PBIR`/`PBIP`) visual specification, and a React + Vite + Recharts interactive web dashboard deployed on Vercel.
 
 ## Problem Statement
 Analyze 4 years of US retail sales transactions (`2015-01-04` through `2018-12-30`) to track monthly revenue trends, regional performance, category revenue mix, and top-selling products while reconciling row counts and dollar totals identically across CSV, SQL star schema, Power BI, and the React web dashboard.
